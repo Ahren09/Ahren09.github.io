@@ -33,9 +33,6 @@ bio: My research sits at the intersection of multimodal foundation models, intel
 # Social network links
 # Need to use another icon? Simply download the SVG icon to your `assets/media/icons/` folder.
 profiles:
-  - icon: at-symbol
-    url: 'mailto:yjin328@gatech.edu'
-    label: E-mail Me
   - icon: brands/x
     url: https://x.com/AhrenJin
     label: Follow me on X
@@ -84,7 +81,7 @@ work:
     company_name: Amazon
     company_url: 'https://www.amazon.science/'
     company_logo: logo_amazon
-    date_start: 2026-08-01
+    date_start: 2026-08-17
     date_end: 2026-11-30
     summary: |
       - Develop joint policy and world model networks for long-trajectory agentic tasks.
@@ -209,6 +206,12 @@ languages:
 #   Only `title`, `awarder`, and `date` are required.
 #   Begin multi-line `summary` with YAML's `|` or `|2-` multi-line prefix and indent 2 spaces below.
 awards:
+  - title: Rising Stars in EECS 2026–2027
+    date: '2026-11-20'
+    awarder: University of Washington
+    icon: academicons/orcid
+    url: https://risingstars.cs.washington.edu/
+    summary: "Selected participant for the January 2027 workshop."
   - title: MLCommons ML and Systems Rising Stars
     date: '2026-01-01'
     awarder: MLCommons
@@ -244,14 +247,25 @@ awards:
 ---
 ## About Me
 
-Hello👋! I am Yiqiao Jin (靳轶乔, Ahren), a final-year Computer Science Ph.D. candidate at Georgia Tech, advised by Prof. [Srijan Kumar](https://faculty.cc.gatech.edu/~srijan/).
+Hello👋! I am Yiqiao Jin (靳轶乔, Ahren), a final-year Computer Science Ph.D. candidate at Georgia Institute of Technology, advised by Prof. [Srijan Kumar](https://faculty.cc.gatech.edu/~srijan/).
 
-My research sits at the intersection of **multimodal foundation models**, **intelligent agents**, and **spatial/physical intelligence**: building general-purpose models that can **perceive, reason, learn, and act** in interactive virtual and physical environments. I work across four threads — **vision-language and multimodal models (VLMs/MLLMs)**; **world models, embodied AI, and spatial reasoning**; **LLM agents and multi-agent systems**; and **post-training, reinforcement learning, and self-improvement**. My work has appeared at ACL, EMNLP, ICML, NeurIPS, ICLR, KDD, AAAI, CIKM, and The Web Conference, including several oral presentations.
+My research sits at the intersection of **multimodal foundation models**, **intelligent agents**, and **spatial/physical intelligence**. I build general-purpose models that can **perceive, reason, learn, and act** in interactive virtual and physical environments.
 
-Recent work includes [**AgentArk**](/publication/neurips26_agentark/) (NeurIPS 2026), which distills multi-agent reasoning into a single LLM; [**MASCOT**](/publication/emnlp26_mascot/) (EMNLP 2026 Main), on persona consistency and collaborative dialogue; and [**UniSD**](/publication/neurips26_unisd/) (COLM 2026 LLA Workshop), on self-distillation. My position papers examine [**consistency in unified multimodal models**](/publication/emnlp26_consistency_umm/) and a [**roadmap beyond structural unification**](/publication/neurips26_unified_multimodal_roadmap/) (NeurIPS 2026 Workshop on Linguistic Principles for Foundation Models).
+I work across four threads — **vision-language and multimodal models (VLMs/MLLMs)**; **world models, embodied AI, and spatial reasoning**; **LLM agents and multi-agent systems**; and **post-training, reinforcement learning, and self-improvement**. My publications span top-tier conferences such as ICML, ICLR, NeurIPS, ACL, EMNLP, KDD, AAAI, CIKM, ICWSM, and The Web Conference, with several oral presentations.
 
-At **Amazon**, I develop joint policy and world model networks for long-trajectory agentic tasks. Previously at **Waymo**, I developed a unified VLM for embodied AI perception and spatial reasoning (patent pending). Earlier, I built agentic and multimodal systems at **J.P. Morgan AI Research** (SlideAgent, ACL 2026 Main; MM-BizRAG, ACL 2026 Industry), **Visa Research** (SARA, ACL 2026 Main, Oral), **Adobe Research**, and **Microsoft Research Asia**. Before Georgia Tech, I worked with Prof. [Yizhou Sun](http://web.cs.ucla.edu/~yzsun/) and Prof. [Wei Wang](http://web.cs.ucla.edu/~weiwang/) at the UCLA Scalable Analytics Institute (ScAi).
+Selected honors include:
 
-Selected honors include the [**MLCommons ML and Systems Rising Stars (2026)**](https://mlcommons.org/2026/05/2026-rising-stars/), [**Best Paper Award at Good-Data @ AAAI 2025 Workshop**](https://sites.google.com/servicenow.com/good-data-2025/program?authuser=0), **Roblox Graduate Fellowship Finalist (2024)**, and the **Microsoft Research "Star of Tomorrow" Award**. My work on cross-lingual LLM evaluation has been featured by [Scientific American](https://www.scientificamerican.com/article/chatbots-medical-questions-language/), [The World](https://theworld.org/segments/2024/04/04/chatbots-making-mistakes-when-translating-medical-advice-in-some-languages), and [Georgia Tech News](https://www.gatech.edu/news/2024/05/15/chatbots-are-poor-multilingual-healthcare-consultants-study-finds).
+- [**MLCommons ML and Systems Rising Stars (2026)**](https://mlcommons.org/2026/05/2026-rising-stars/)
+- [**Rising Stars in EECS (2026–2027)**](https://risingstars.cs.washington.edu/)
+- [**Best Paper Award at Good-Data @ AAAI 2025 Workshop**](https://sites.google.com/servicenow.com/good-data-2025/program?authuser=0)
+- **Roblox Graduate Fellowship Finalist (2024)**
+- **Microsoft Research "Star of Tomorrow" Award**
+
+My work has been featured by [Scientific American](https://www.scientificamerican.com/article/chatbots-medical-questions-language/), [The World](https://theworld.org/segments/2024/04/04/chatbots-making-mistakes-when-translating-medical-advice-in-some-languages), and [Georgia Tech News](https://www.gatech.edu/news/2024/05/15/chatbots-are-poor-multilingual-healthcare-consultants-study-finds).
+
+
+My recent work includes [**AgentArk**](/publication/neurips26_agentark/) (NeurIPS 2026), which distills multi-agent reasoning into a single LLM; [**MASCOT**](/publication/emnlp26_mascot/) (EMNLP 2026 Main), on persona consistency and collaborative dialogue; and [**UniSD**](/publication/neurips26_unisd/) (COLM 2026 LLA Workshop), on self-distillation. My position papers examine [**consistency in unified multimodal models**](/publication/emnlp26_consistency_umm/) and a [**roadmap beyond structural unification**](/publication/neurips26_unified_multimodal_roadmap/) (NeurIPS 2026 Workshop on Linguistic Principles for Foundation Models).
+
+At **Amazon**, I developed joint policy and world model networks for agentic tasks. At **Waymo**, I developed a unified VLM for embodied AI perception and spatial reasoning (patent pending). Earlier, I built agentic and multimodal systems at **J.P. Morgan AI Research** (SlideAgent, ACL 2026 Main; MM-BizRAG, ACL 2026 Industry), **Visa Research** (SARA, ACL 2026 Main, Oral), **Adobe Research**, and **Microsoft Research Asia**. Before Georgia Tech, I worked with Prof. [Yizhou Sun](http://web.cs.ucla.edu/~yzsun/) and Prof. [Wei Wang](http://web.cs.ucla.edu/~weiwang/) at the UCLA Scalable Analytics Institute (ScAi).
 
 {style="text-align: justify;"}

@@ -15,11 +15,11 @@
 {{end}}
 {{ $person := $person_page.Params }}
 {{ $avatar := ($person_page.Resources.ByType "image").GetMatch "*avatar*" }}
-{{ $avatar_shape := site.Params.features.avatar.shape | default "circle" }}
+{{ $avatar_shape := $block.design.avatar.shape | default "rounded" }}
 
 
-<div class="resume-biography px-3 flex flex-col md:flex-row justify-center gap-12">
-  <div class="flex-none m-w-[130px] mx-auto md:mx-0">
+<div class="resume-biography">
+  <div class="profile-column">
 
   {{ $img := "" }}
   {{with $block.design.banner.filename}}
@@ -39,20 +39,19 @@
   {{ end }}
   {{ end }}
 
-  <div id="profile" class="flex justify-center items-center flex-col">
+  <div id="profile">
     {{ if $avatar }}
 
-    <div class="avatar-wrapper {{ if $img }}-mt-[105px]{{else}}mt-10{{end}}">
-      {{ $avatar_image := $avatar.Fill "150x150 Center" }}
-      <img class="avatar rounded-full bg-white dark:bg-gray-800 p-1" src="{{ $avatar_image.RelPermalink }}" alt="{{$person_page.Title}}"
-           width="{{ $avatar_image.Width }}" height="{{ $avatar_image.Height }}">
-      {{with $person.status.icon}}<span class="avatar-emoji">{{.|emojify}}</span>{{end}}
+    <div class="avatar-wrapper">
+      {{ $avatar_image := $avatar.Fill "480x480 Center" }}
+      <img class="avatar avatar-{{ $avatar_shape }}" src="{{ $avatar_image.RelPermalink }}" alt="{{$person_page.Title}}"
+           width="{{ $avatar_image.Width }}" height="{{ $avatar_image.Height }}" fetchpriority="high">
     </div>
     {{ end }}
 
-    <div class="portrait-title dark:text-white">
+    <div class="portrait-title">
 
-      <div class="text-3xl font-bold mb-2 mt-6">
+      <h1 class="profile-name">
         {{- if $person.name_pronunciation -}}
           <ruby>
             <rb>{{ $person_page.Title }}</rb>
@@ -61,12 +60,12 @@
         {{- else -}}
           {{- $person_page.Title -}}
         {{- end -}}
-      </div>
+      </h1>
 
-      {{ with $person.role }}<h3 class="font-semibold mb-1">{{ . | markdownify | emojify }}</h3>{{ end }}
+      {{ with $person.role }}<p class="profile-role">{{ . | markdownify | emojify }}</p>{{ end }}
 
       {{ range $person.organizations }}
-      <div class="mb-2">
+      <div class="profile-affiliation">
         {{ with .url }}<a href="{{ . }}" target="_blank" rel="noopener">{{ end }}
         <div>{{ .name }}</div>
         {{ if .url }}</a>{{ end }}
@@ -74,7 +73,14 @@
       {{ end }}
     </div>
 
-    <ul class="network-icon dark:text-zinc-100">
+    {{ with $block.content.button }}
+    <a href="{{ .url | relLangURL }}" target="_blank" rel="noopener" class="profile-cv">
+      {{ partial "functions/get_icon" (dict "name" "arrow-down-tray" "attributes" "aria-hidden=\"true\"") }}
+      {{ .text }}
+    </a>
+    {{ end }}
+
+    <ul class="network-icon">
       {{ range $person.profiles }}
       {{ $pack := or .icon_pack "fas" }}
       {{ $pack_prefix := $pack }}
@@ -91,13 +97,17 @@
         {{ $target = "target=\"_blank\" rel=\"noopener\"" }}
       {{ end }}
       <li>
-        <a href="{{ $link | safeURL }}" {{ $target | safeHTMLAttr }} aria-label="{{ .icon }}"
+        <a href="{{ $link | safeURL }}" {{ $target | safeHTMLAttr }} aria-label="{{ .label | default (replace (path.Base .icon) "-" " " | title) }}"
            {{ with .label }} data-toggle="tooltip" data-placement="top" title="{{.}}"{{ end }}>
           {{ partial "functions/get_icon" (dict "name" .icon "attributes" "style=\"height: 1.5rem;\"")  }}
         </a>
       </li>
       {{ end }}
     </ul>
+
+    {{ with $block.content.notice }}
+    <div class="profile-notice">{{ . | $page.RenderString }}</div>
+    {{ end }}
 
     {{/* Google Scholar citations widget (data/scholar.json, refreshed by update-scholar.yml) */}}
     {{ with site.Data.scholar }}
@@ -112,45 +122,25 @@
         <span class="scholar-widget__stat"><span class="scholar-widget__num">{{ .i10_index }}</span><span class="scholar-widget__label">i10-index</span></span>
       </span>
     </a>
-    <style>
-      .scholar-widget{display:inline-flex;flex-direction:column;gap:.55rem;padding:.85rem 1.1rem;border-radius:14px;text-decoration:none;border:1px solid rgba(128,128,128,.25);background:rgba(128,128,128,.06);transition:transform .15s ease,box-shadow .15s ease,border-color .15s ease;max-width:100%}
-      .scholar-widget:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,0,0,.12);border-color:rgba(66,133,244,.5)}
-      .scholar-widget__head{display:flex;align-items:center;gap:.4rem;font-weight:600;font-size:.85rem;color:#4285F4}
-      .scholar-widget__stats{display:flex;gap:1.25rem;justify-content:center}
-      .scholar-widget__stat{display:flex;flex-direction:column;line-height:1.1;text-align:center}
-      .scholar-widget__num{font-size:1.45rem;font-weight:700;color:inherit}
-      .scholar-widget__label{font-size:.68rem;opacity:.65;text-transform:uppercase;letter-spacing:.03em}
-      .scholar-widget,.scholar-widget:visited{color:inherit}
-    </style>
     {{ end }}
   </div>
   </div>
 
-  <div class="flex-auto max-w-prose md:mt-12">
+  <div class="biography-copy">
     {{ with ($block.content.text | emojify | $page.RenderString) | default $person_page.Content }}
-    <div class="pt-2 justify-content-center prose prose-slate dark:prose-invert">
+    <div class="prose prose-slate dark:prose-invert">
       <div class="bio-text" {{ with $block.design.biography.style }}{{ (printf "style=\"%s\"" .) | safe.HTMLAttr }}{{end}}>
         {{ . }}
       </div>
     </div>
     {{ end }}
 
-    {{ with $block.content.button }}
-    <a href="{{.url}}" target="_blank" class="inline-flex items-center px-4 py-2 text-sm font-medium text-gray-900 bg-white border border-gray-200 rounded-lg hover:bg-gray-100 hover:text-primary-700 focus:z-10 focus:ring-4 focus:outline-none focus:ring-gray-200 focus:text-primary-700 dark:bg-gray-800 dark:text-gray-300 dark:border-gray-600 dark:hover:text-white dark:hover:bg-gray-700 dark:focus:ring-gray-700"><svg class="w-3.5 h-3.5 me-2.5" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 20 20">
-      <path d="M14.707 7.793a1 1 0 0 0-1.414 0L11 10.086V1.5a1 1 0 0 0-2 0v8.586L6.707 7.793a1 1 0 1 0-1.414 1.414l4 4a1 1 0 0 0 1.416 0l4-4a1 1 0 0 0-.002-1.414Z"/>
-      <path d="M18 12h-2.55l-2.975 2.975a3.5 3.5 0 0 1-4.95 0L4.55 12H2a2 2 0 0 0-2 2v4a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-4a2 2 0 0 0-2-2Zm-3 5a1 1 0 1 1 0-2 1 1 0 0 1 0 2Z"/>
-    </svg> {{.text}}</a>
-    {{ end }}
-
-
-
-
-  <div class="grid grid-cols-1 md:grid-cols-2 gap-4 justify-between mt-6 dark:text-gray-300">
+  <div class="biography-details">
 
     {{ with $person.interests }}
     <div class="">
-      <div class="section-subheading mb-3">{{ i18n "interests" | markdownify }}</div>
-      <ul class="list-disc list-inside space-y-1 pl-5">
+      <h2 class="section-subheading">{{ i18n "interests" | markdownify }}</h2>
+      <ul class="research-interests">
         {{ range . }}
         <li>
           {{ . | markdownify | emojify }}
@@ -162,8 +152,8 @@
 
     {{ with $person.education }}
     <div class="">
-      <div class="section-subheading mb-3">{{ i18n "education" | markdownify }}</div>
-      <ul class="">
+      <h2 class="section-subheading">{{ i18n "education" | markdownify }}</h2>
+      <ul class="education-list">
         {{ range . }}
         <li class="flex items-start gap-3">
           {{ partial "functions/get_icon" (dict "name" "academic-cap" "attributes" "style=\"\" class='flex-shrink-0 w-5 h-5 me-2 mt-1'") }}

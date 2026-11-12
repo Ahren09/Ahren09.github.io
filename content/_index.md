@@ -6,7 +6,7 @@ type: landing
 
 design:
   # Default section spacing
-  spacing: "6rem"
+  spacing: "4rem"
 
 sections:
   - block: resume-biography-3
@@ -18,22 +18,17 @@ sections:
       button:
         text: Download CV
         url: uploads/resume.pdf
+      notice: |
+        **2027 industry job market**
+
+        Research Scientist, Applied Scientist, and Research Engineer
+
+        [Connect on LinkedIn](https://www.linkedin.com/in/ahren-jin/)
     design:
-      css_class: dark
       # Avatar customization
       avatar:
         size: medium  # Options: small (150px), medium (200px, default), large (320px), xl (400px), xxl (500px)
-        shape: circle # Options: circle (default), square, rounded
-      background:
-        color: black
-        image:
-          # Add your image background to `assets/media/`.
-          filename: stacked-peaks.png
-          filters:
-            brightness: 1.0
-          size: cover
-          position: center
-          parallax: false
+        shape: rounded # Options: circle (default), square, rounded
   - block: experience
     id: exp
     content:
@@ -51,7 +46,7 @@ sections:
           company: Amazon
           company_url: 'https://www.amazon.science/'
           location: Santa Clara, CA
-          date_start: '2026-08-01'
+          date_start: '2026-08-17'
           date_end: '2026-11-30'
           description: |2-
             - Develop joint policy and world model networks for long-trajectory agentic tasks.
@@ -183,6 +178,7 @@ sections:
         featured_only: true
     design:
       view: article-grid
+      fill_image: false
       columns: 2
   - block: collection
     content:
@@ -226,10 +222,6 @@ sections:
       text: |-
         ## 📍 Location
         Atlanta, GA (during the academic year) — currently in Santa Clara, CA (Amazon internship, Aug–Nov 2026)
-        
-        ## 📧 Email
-        yjin328[AT]gatech.edu
-        
         
         ## 🏢 Office
         756 W Peachtree St NW, Atlanta, GA 30308  
